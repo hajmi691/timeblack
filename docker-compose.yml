@@ -1,0 +1,28 @@
+version: '3.8'
+
+services:
+  timeblock:
+    build: .
+    ports:
+      - "5000:5000"
+    environment:
+      - FLASK_ENV=production
+      - SECRET_KEY=your-production-secret-key-here
+      - DATABASE_URL=sqlite:///instance/timeblock.db
+    volumes:
+      - ./instance:/app/instance
+    restart: unless-stopped
+    
+  # Optional: Add PostgreSQL database
+  # postgres:
+  #   image: postgres:15
+  #   environment:
+  #     POSTGRES_DB: timeblock
+  #     POSTGRES_USER: timeblock
+  #     POSTGRES_PASSWORD: your-password-here
+  #   volumes:
+  #     - postgres_data:/var/lib/postgresql/data
+  #   restart: unless-stopped
+
+# volumes:
+#   postgres_data:
